@@ -30,6 +30,7 @@ package pdf
 //   Test_PDF_FontSize_
 //   Test_PDF_HorizontalScaling_
 //   Test_PDF_LineWidth_
+//   Test_PDF_NextLine_
 //   Test_PDF_PageCount_
 //   Test_PDF_PageHeight_
 //   Test_PDF_PageWidth_
@@ -2808,6 +2809,19 @@ func Test_NewPDF_(t *testing.T) {
 		pdfCompare(t, got, want)
 	}()
 } //                                                                Test_NewPDF_
+
+// Test_PDF_NextLine_ tests PDF.NextLine()
+func Test_PDF_NextLine_(t *testing.T) {
+	doc := NewPDF("A4")
+	doc.SetUnits("in").SetFontSize(18).SetXY(2, 1).NextLine()
+	tEqual(t, doc.X(), 0.0)
+	tEqual(t, doc.Y(), 1.25)
+	tEqual(t, doc.PageCount(), 1)
+
+	doc.SetY(doc.PageHeight() - 0.125).NextLine()
+	tEqual(t, doc.PageCount(), 2)
+	tEqual(t, doc.Y(), 0.0)
+} //                                                          Test_PDF_NextLine_
 
 // Test_PDF_PageCount_ tests PDF.PageCount()
 func Test_PDF_PageCount_(t *testing.T) {

@@ -685,11 +685,11 @@ func (p *PDF) FillEllipse(x, y, xRadius, yRadius float64) *PDF {
 // I.e. the Y increases by the height of the font and
 // the X-coordinate is reset to zero.
 func (p *PDF) NextLine() *PDF {
-	x, y := 0.0, p.Y()+p.FontSize()*p.ptPerUnit
+	x, y := 0.0, p.Y()+p.ToUnits(p.FontSize())
 	if len(p.columnWidths) > 0 {
 		x = p.columnWidths[0]
 	}
-	if y > p.paperSize.heightPt*p.ptPerUnit {
+	if y > p.PageHeight() {
 		p.AddPage()
 		y = 0
 	}
